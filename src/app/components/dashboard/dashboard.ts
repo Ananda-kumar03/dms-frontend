@@ -81,7 +81,7 @@ constructor(private http: HttpClient, private router: Router, private cdr: Chang
     formData.append('file', this.selectedFile);
     formData.append('userId', this.userId);
 
-    this.http.post('http://localhost:3000/api/documents/upload', formData).subscribe({
+    this.http.post('https://dms-backend-4gt7.onrender.com/api/documents/upload', formData).subscribe({
       next: (res) => {
        this.triggerAlert('Document uploaded successfully', 'success');
         this.fetchDocuments(); // Refresh list
@@ -120,7 +120,7 @@ getTotalSize() {
 
 onDelete(id: string) {
   if (confirm("Are you sure you want to delete this document?")) {
-    this.http.delete(`http://localhost:3000/api/documents/${id}`).subscribe({
+    this.http.delete(`https://dms-backend-4gt7.onrender.com/api/documents/${id}`).subscribe({
       next: () => {
         // Refresh the list after successful deletion
         this.fetchDocuments(); 
@@ -137,7 +137,7 @@ onDelete(id: string) {
   // Pass the userId in the URL to match the backend change
   if (!this.userId) return;
 
-  this.http.get<any[]>(`http://localhost:3000/api/documents/${this.userId}`).subscribe({
+  this.http.get<any[]>(`https://dms-backend-4gt7.onrender.com/api/documents/${this.userId}`).subscribe({
         next: (res) => {
           console.log("Documents received:", res);
             this.documents = res;
@@ -162,7 +162,7 @@ onEdit(doc: any) {
       tags: newTags ? newTags.split(',') : []
     };
 
-    this.http.put(`http://localhost:3000/api/documents/${doc._id}`, updatedData).subscribe({
+    this.http.put(`https://dms-backend-4gt7.onrender.com/api/documents/${doc._id}`, updatedData).subscribe({
       next: () => {
        this.triggerAlert('Document updated successfully', 'success');
         this.fetchDocuments(); // Refresh the list to show new title/tags
