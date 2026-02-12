@@ -1,0 +1,61 @@
+<div class="min-h-screen bg-white font-sans text-gray-900">
+  <nav class="flex justify-between items-center px-8 py-6 max-w-7xl mx-auto">
+    <div class="flex items-center gap-2">
+      <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold text-xl">D</div>
+      <span class="text-2xl font-bold tracking-tight">SecureDMS</span>
+    </div>
+    <div class="space-x-4">
+      <button (click)="navigateTo('login')" class="px-6 py-2 font-medium hover:text-blue-600 transition">Login</button>
+      <button (click)="navigateTo('signup')" class="px-6 py-2 bg-blue-600 text-white rounded-full font-medium hover:bg-blue-700 transition shadow-lg">
+        Get Started
+      </button>
+    </div>
+  </nav>
+
+  <header class="max-w-7xl mx-auto px-8 py-20 text-center">
+    <h1 class="text-6xl font-extrabold mb-6 leading-tight">
+      Manage your documents with <br>
+      <span class="text-blue-600 font-serif italic">absolute confidence.</span>
+    </h1>
+    <p class="text-xl text-gray-500 max-w-2xl mx-auto mb-10">
+      A powerful, secure platform to upload, tag, and track versions of your most important files. Built for speed and data privacy.
+    </p>
+    <div class="flex justify-center gap-4">
+      <button (click)="navigateTo('signup')" class="px-8 py-4 bg-gray-900 text-white rounded-xl font-bold hover:bg-black transition transform hover:-translate-y-1">
+        Create Free Account
+      </button>
+    </div>
+  </header>
+
+  <section class="bg-gray-50 py-20">
+    <div class="max-w-7xl mx-auto px-8 grid grid-cols-1 md:grid-cols-3 gap-12">
+      <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+        <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center mb-6">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+        </div>
+        <h3 class="text-xl font-bold mb-3">Version Control</h3>
+        <p class="text-gray-500">Track changes automatically. Upload a new file with the same title to increment versions instantly.</p>
+      </div>
+
+      <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+        <div class="w-12 h-12 bg-green-100 text-green-600 rounded-lg flex items-center justify-center mb-6">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 11h.01M7 15h.01M13 7h.01M13 11h.01M13 15h.01M17 7h.01M17 11h.01M17 15h.01"></path></svg>
+        </div>
+        <h3 class="text-xl font-bold mb-3">Smart Tagging</h3>
+        <p class="text-gray-500">Categorize your documents with custom tags for lightning-fast search and retrieval.</p>
+      </div>
+
+      <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+        <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-lg flex items-center justify-center mb-6">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+        </div>
+        <h3 class="text-xl font-bold mb-3">Strict Permissions</h3>
+        <p class="text-gray-500">Your data is yours alone. Our owner-based encryption ensures only you can view or edit your files.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-12 border-t border-gray-100 text-center text-gray-400 text-sm">
+    &copy; 2026 SecureDMS. All rights reserved.
+  </footer>
+</div>

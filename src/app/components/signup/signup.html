@@ -1,0 +1,54 @@
+<div class="flex items-center justify-center min-h-screen bg-gray-50 px-4">
+  <div class="max-w-md w-full bg-white rounded-xl shadow-lg p-8 border border-gray-100">
+    <div class="text-center mb-8">
+      <h2 class="text-3xl font-extrabold text-gray-900">Create Account</h2>
+      <p class="text-gray-500 mt-2">Join our Document Management System</p>
+    </div>
+
+    <form class="space-y-6" (submit)="$event.preventDefault(); onSignup(fullName.value, email.value, password.value)">
+
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Full Name</label>
+        <input #fullName type="text" required placeholder="Enter your full name"
+          class="mt-1 block w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-200">
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Email Address</label>
+        <input #email type="email" required placeholder="Enter your email address"
+          class="mt-1 block w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-200">
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Password</label>
+        <input #password type="password" required placeholder="Enter your password"
+          class="mt-1 block w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-200">
+      </div>
+
+      <button type="submit" 
+        class="w-full py-3 px-4 border border-transparent rounded-lg shadow-sm text-white bg-blue-600 hover:bg-blue-700 font-bold transition duration-200">
+        Register Now
+      </button>
+    </form>
+
+    <div class="mt-6 text-center">
+      <p class="text-sm text-gray-600">Already have an account? 
+        <a routerLink="/login" class="font-medium text-blue-600 hover:text-blue-500">Log in</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="showAlert" class="fixed top-5 right-5 z-100 transition-all duration-300">
+  <div [ngClass]="{
+    'bg-green-600': alertType === 'success',
+    'bg-red-600': alertType === 'error'
+  }" class="flex items-center gap-3 px-6 py-4 rounded-xl shadow-2xl text-white min-w-[280px]">
+    <span class="text-xl">{{ alertType === 'success' ? '✅' : '⚠️' }}</span>
+    <div>
+      <p class="font-bold text-sm">{{ alertType === 'success' ? 'Success' : 'Error' }}</p>
+      <p class="text-xs opacity-90">{{ alertMessage }}</p>
+    </div>
+  </div>
+</div>
