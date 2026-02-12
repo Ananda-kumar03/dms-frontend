@@ -21,6 +21,7 @@ export class DashboardComponent implements OnInit {
 
   userId: string | null = null;
   userName: string = '';
+  private baseApiUrl = 'https://dms-backend-4gt7.onrender.com/api';
   userEmail: string = ''; // New field
   showUserMenu: boolean = false; // Toggle state
 
@@ -55,6 +56,10 @@ constructor(private http: HttpClient, private router: Router, private cdr: Chang
     setTimeout(() => {
       this.showAlert = false;
     }, 3000);
+  }
+
+getDownloadUrl(id: string) {
+    return `${this.baseApiUrl}/documents/download/${id}`;
   }
 
   // Handle Upload
